@@ -62,9 +62,13 @@ int main()
 	{
 		std::cout << array.getValue()[i] << "|\t";
 	}
-	std::cout << '\n';
+	std::cout << "\n\n";
 
+	//std::cout << "\npi\tp\ti\tl\tr\tj\n"
+	//		  << "=========================================================\n";
 	quickSort(array, 0, size - 1);
+
+	std::cout << '\n';
 
 	for(int i = 0; i < size; i ++)
 	{
@@ -84,8 +88,17 @@ int partition(Array& array, int l, int r)
 {
 	int pivot = array.getValue()[r];
 	int i = l - 1;
+
+	//	Messaging
+	std::cout << "Partitioning from " << l << " to " << r << '\n';
+	std::cout << "Pivot: " << pivot << '\n';
+
 	for(int j = l; j < r; j ++)
 	{
+		//	Messaging
+		std::cout << "j=" << j << " | comparing " << array.getValue()[j]
+				  << " with pivot " << pivot << '\n';
+
 		if(array.getValue()[j] <= pivot)
 		{
 			i ++;
@@ -93,11 +106,26 @@ int partition(Array& array, int l, int r)
 			int tmp = array.getValue()[i];
 			array.getValue()[i] = array.getValue()[j];
 			array.getValue()[j] = tmp;
+
+			//	Some Feedback
+			std::cout << "Swapped: ";
+			for (int k = 0; k < size; k++)
+			{
+				std::cout << array.getValue()[k] << " ";	
+			}
+			std::cout << '\n';
 		}
 	}
 	int tmp = array.getValue()[i + 1];
 	array.getValue()[i + 1] = array.getValue()[r];
 	array.getValue()[r] = tmp;
+
+	//	"\npi\tp\ti\tl\tr\tj\n"
+	std::cout << i + 1 << '\t' << pivot << '\t' << i << '\t'
+			  << l << '\t' << r << '\t' << '\n';
+
+	std::cout << "Pivot placed at position " << i + 1 << '\n';
+
 	return i + 1;
 }
 
